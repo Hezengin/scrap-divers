@@ -1,19 +1,41 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+//Try implementing the following yourself:
+
+//-Create a Water layer.
+//- Create a Box Collider covering the underwater area.
+//- Enable Is Trigger and assign the Water layer.
+//- Add a LayerMask variable to PlayerMovement.
+//- Create a method called HandleWaterDetection().
+//- Use Physics.CheckSphere() around the player's waist to determine the movement state.
+//- Call water detection before HandleMovement().
+
+//Here is the function signature you'll need:
+
+//Physics.CheckSphere(
+//    position,
+//    radius,
+//    layerMask,
+//    QueryTriggerInteraction.Collide
+//);
+
 [RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
     public enum PlayerState { Walking, Swimming };
 
     public PlayerState playerState;
+    private LayerMask waterLayerMask;
+    public float playerWaistRadius = 0.1f;
 
     [Header("Movement")]
     public float speed = 5f;
     public float jumpForce = 5f;
     public float gravity = -9.81f;
+    [SerializeField] private float swimSpeed = 2f;
     [SerializeField] private float swimVerticalSpeed = 1.7f;
-    [SerializeField] private float sinkSpeed = 1.0f; 
+    [SerializeField, Min(0f)] private float sinkSpeed = 0.3f;
 
     [Header("Camera")]
     public Transform cameraPivot;
@@ -33,30 +55,40 @@ public class PlayerMovement : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInput>();
+        waterLayerMask = LayerMask.GetMask("Water");
     }
 
     private void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        
     }
 
     private void Update()
     {
         HandleLook();
-        HandleMovement();
 
-        if (Physics.Raycast(transform.position, -(transform.up), out RaycastHit hit, 100))
+        if (HandleWaterDetection())
         {
-            if (hit.collider.name == "water")
-            {
-                SwitchState(PlayerState.Swimming);
-            }
-            else
-            {
-                SwitchState(PlayerState.Walking);
-            }
+            SwitchState(PlayerState.Swimming);
         }
+        else
+        {
+            SwitchState(PlayerState.Walking);
+        }
+
+        HandleMovement();
+    }
+
+    private bool HandleWaterDetection()
+    {
+        return Physics.CheckSphere(
+            transform.TransformPoint(controller.center),
+            playerWaistRadius,
+            waterLayerMask,
+            QueryTriggerInteraction.Collide
+        );
     }
 
     private void HandleMovement()
@@ -67,7 +99,6 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (playerState == PlayerState.Walking) 
         {
-            gravity = -9.81f;
             if (controller.isGrounded && yVelocity < 0f)
             {
                 yVelocity = -2f;
@@ -75,9 +106,7 @@ public class PlayerMovement : MonoBehaviour
 
             yVelocity += gravity * Time.deltaTime;
 
-            Vector3 moveDirection =
-                transform.forward * moveInput.y +
-                transform.right * moveInput.x;
+            Vector3 moveDirection = transform.forward * moveInput.y + transform.right * moveInput.x;
 
             moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
 
@@ -90,13 +119,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleSwimming()
     {
-        Vector3 moveDirection =
-            transform.forward * moveInput.y +
-            transform.right * moveInput.x;
+        Vector3 moveDirection = cameraPivot.forward * moveInput.y + cameraPivot.right * moveInput.x;
 
         moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
 
-        Vector3 velocity = moveDirection * speed;
+        Vector3 velocity = moveDirection * swimSpeed;
 
         float verticalInput = 0f;
 
@@ -107,9 +134,13 @@ public class PlayerMovement : MonoBehaviour
             verticalInput -= 1f; // if we descend the gravity and everything is holding us back
 
         if (verticalInput != 0f)
-            velocity.y = verticalInput * swimVerticalSpeed;
+        {
+            velocity.y += verticalInput * swimVerticalSpeed;
+        }
         else
-            velocity.y = -sinkSpeed;
+        {
+            velocity.y -= sinkSpeed;
+        }
 
         controller.Move(velocity * Time.deltaTime);
     }
@@ -132,7 +163,11 @@ public class PlayerMovement : MonoBehaviour
 
     public void SwitchState(PlayerState state)
     {
+        if (playerState == state)
+            return;
+
         playerState = state;
+        yVelocity = 0f;
     }
 
     #region InputActionFunctions
@@ -149,11 +184,10 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJump(InputValue inputValue)
     {
-        if (inputValue.isPressed && controller.isGrounded)
+        if (inputValue.isPressed && controller.isGrounded && playerState == PlayerState.Walking)
         {
             yVelocity = jumpForce;
         }
-        
     }
 
     #endregion
