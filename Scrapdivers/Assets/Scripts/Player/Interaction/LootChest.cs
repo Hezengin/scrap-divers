@@ -15,7 +15,7 @@ public class LootChest : MonoBehaviour, IInteractable
     Quaternion openRotation;
     Vector3 closedRotation;
 
-    public void Interact()
+    public void Interact(GameObject interactor)
     {
         if (!isOpen)
         {

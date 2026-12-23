@@ -23,7 +23,7 @@ public class PlayerInteraction : MonoBehaviour
 
                 if (hitColliderObj.TryGetComponent<IInteractable>(out var interactable))
                 {
-                    interactable.Interact();
+                    interactable.Interact(gameObject);
                 }
             }
         }
