@@ -57,6 +57,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Flashlight",
+                    "type": "Button",
+                    "id": "3138590f-ca9b-4101-afff-111e4cbf7ad3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Interact",
                     "type": "Button",
                     "id": "1d9be73e-c918-4311-a867-fef18297f9fa",
@@ -158,23 +168,23 @@
                 },
                 {
                     "name": "",
-                    "id": "e366aa4a-ab3f-4206-9874-924b3f55b043",
+                    "id": "33bdd057-0334-4702-89bd-2bd2883fe25c",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Sprint",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
-                    "id": "33bdd057-0334-4702-89bd-2bd2883fe25c",
-                    "path": "<Keyboard>/leftShift",
+                    "id": "8961b3a7-64f7-4bd0-878b-706bce64693e",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Interact",
+                    "action": "Flashlight",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
