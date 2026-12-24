@@ -22,6 +22,14 @@ public class LootChest : MonoBehaviour, IInteractable
             Debug.Log("Chest opened!");
             isOpen = true;
             isOpening = true;
+
+            RandomLoot randomLootGenerator = gameObject.GetComponent<RandomLoot>();
+            if(randomLootGenerator != null)
+            {
+                randomLootGenerator.GenerateRandomLoot();
+            }
+
+            gameObject.layer = LayerMask.NameToLayer("Default");
         }
         else
         {
@@ -42,7 +50,7 @@ public class LootChest : MonoBehaviour, IInteractable
         {
             float angle = Quaternion.Angle(lid.localRotation, openRotation);
 
-            if (angle > 0.01f)
+            if (angle > 0.01f)  
             {
                 float step = openSpeed * Time.deltaTime;
 

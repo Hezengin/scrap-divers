@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5324388356836881838
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6246343867937978484}
+  m_Layer: 0
+  m_Name: Chest_Loot_Spawn_Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6246343867937978484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5324388356836881838}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.006, y: -0.1824, z: -0.025}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6604843772192566747}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6639333996268374576
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98,7 +129,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6246343867937978484}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
       insertIndex: -1
@@ -106,6 +140,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1511039747947114167}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1521022613803580875}
   m_SourcePrefab: {fileID: 100100000, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
 --- !u!4 &1534120745872528244 stripped
 Transform:
@@ -153,3 +190,29 @@ MonoBehaviour:
   lid: {fileID: 1534120745872528244}
   openAngle: 90
   openSpeed: 5
+--- !u!114 &1521022613803580875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5828448218321352545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f98bc91d43197c48ad41b1b70976279, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomLoot
+  minNumberOfItems: 1
+  maxNumberOfItems: 3
+  itemPrefabs:
+  - {fileID: 2991897985051800187, guid: 39001edec35af7a459c596d50af02a54, type: 3}
+  - {fileID: 2061657061737194858, guid: d94043e7c641a0943a9476b44967ebd4, type: 3}
+  - {fileID: 6804089129930467629, guid: 12f8a215b46a14540aa23e0f61660748, type: 3}
+  - {fileID: 6764374971391941441, guid: 148f92b5db10baa40b9f0ee6b41a74d5, type: 3}
+  - {fileID: 2711302309433600340, guid: fa3ad79747fbd4d4ab602c81f73343b8, type: 3}
+  pointInChest: {fileID: 6246343867937978484}
+--- !u!4 &6604843772192566747 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b7429a0cc8ce27c43ba39da31685615c, type: 3}
+  m_PrefabInstance: {fileID: 6639333996268374576}
+  m_PrefabAsset: {fileID: 0}
