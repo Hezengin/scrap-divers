@@ -37,6 +37,11 @@ public class LootChest : MonoBehaviour, IInteractable
         }
     }
 
+    public string GetInteractionText()
+    {
+        return "Open Loot Chest";
+    }
+
     void Start()
     {
         isOpen = false;

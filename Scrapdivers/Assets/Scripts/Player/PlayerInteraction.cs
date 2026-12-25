@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private TextMeshProUGUI textBox;
     private PlayerInput playerInput;
     private LayerMask interactableMask;
 
@@ -15,17 +17,28 @@ public class PlayerInteraction : MonoBehaviour
 
     void Update()
     {
-        if (playerInput.actions["Interact"].WasPressedThisFrame())
+        if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out RaycastHit hit1, 3.0f, interactableMask))
         {
-            if (Physics.Raycast(playerCamera.transform.position, playerCamera.transform.forward, out RaycastHit hit, 3.0f, interactableMask))
-            {
-                GameObject hitColliderObj = hit.collider.gameObject;
+            GameObject hitColliderObj = hit1.collider.gameObject;
 
-                if (hitColliderObj.TryGetComponent<IInteractable>(out var interactable))
+            if (hitColliderObj.TryGetComponent<IInteractable>(out var interactable))
+            {
+                textBox.text = $"[E] {interactable.GetInteractionText()}";
+
+                if (playerInput.actions["Interact"].WasPressedThisFrame())
                 {
                     interactable.Interact(gameObject);
                 }
             }
+            else
+            {
+                textBox.text = "";
+            }
+
+        }
+        else
+        {
+            textBox.text = "";
         }
     }
 }
