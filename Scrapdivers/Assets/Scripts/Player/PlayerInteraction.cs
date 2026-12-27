@@ -23,6 +23,7 @@ public class PlayerInteraction : MonoBehaviour
 
             if (hitColliderObj.TryGetComponent<IInteractable>(out var interactable))
             {
+                // later keys will be adjustable change hardcoded e to something else
                 textBox.text = $"[E] {interactable.GetInteractionText()}";
 
                 if (playerInput.actions["Interact"].WasPressedThisFrame())

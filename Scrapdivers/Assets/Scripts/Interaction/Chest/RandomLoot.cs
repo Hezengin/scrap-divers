@@ -69,8 +69,3 @@ public class RandomLoot : MonoBehaviour
         return true;
     }
 }
-
-//// -Items must spawn sufficiently far apart.
-//// - Items must remain within the chest.
-//// - If a generated position is invalid, try another position.
-//// - If there is no suitable position available, stop after a limited number of attempts.Never risk an infinite loop.

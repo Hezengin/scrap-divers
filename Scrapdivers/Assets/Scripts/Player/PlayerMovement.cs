@@ -36,12 +36,13 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float swimSpeed = 2f;
     [SerializeField] private float swimVerticalSpeed = 1.7f;
     [SerializeField, Min(0f)] private float sinkSpeed = 0.3f;
+    [SerializeField] private float maxSwimHeight = 6f;
 
     [Header("Camera")]
     public Transform cameraPivot;
     public float sensitivity = 0.15f;
 
-    private CharacterController controller;
+    private CharacterController charController;
 
     private Vector2 moveInput;
     private Vector2 lookInput;
@@ -53,7 +54,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
-        controller = GetComponent<CharacterController>();
+        charController = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInput>();
         waterLayerMask = LayerMask.GetMask("Water");
     }
@@ -77,17 +78,9 @@ public class PlayerMovement : MonoBehaviour
             SwitchState(PlayerState.Walking);
         }
 
-        HandleMovement();
-    }
+        Debug.Log(playerState);
 
-    private bool HandleWaterDetection()
-    {
-        return Physics.CheckSphere(
-            transform.TransformPoint(controller.center),
-            playerWaistRadius,
-            waterLayerMask,
-            QueryTriggerInteraction.Collide
-        );
+        HandleMovement();
     }
 
     private void HandleMovement()
@@ -98,7 +91,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (playerState == PlayerState.Walking) 
         {
-            if (controller.isGrounded && yVelocity < 0f)
+            if (charController.isGrounded && yVelocity < 0f)
             {
                 yVelocity = -2f;
             }
@@ -112,8 +105,20 @@ public class PlayerMovement : MonoBehaviour
             Vector3 velocity = moveDirection * speed;
             velocity.y = yVelocity;
 
-            controller.Move(velocity * Time.deltaTime);
+            charController.Move(velocity * Time.deltaTime);
         }
+
+        Debug.Log($"grounded: {charController.isGrounded}, yvel: {yVelocity}, transformy: {transform.position.y}");
+    }
+
+    private bool HandleWaterDetection()
+    {
+        return Physics.CheckSphere(
+            transform.TransformPoint(charController.center),
+            playerWaistRadius,
+            waterLayerMask,
+            QueryTriggerInteraction.Collide
+        );
     }
 
     private void HandleSwimming()
@@ -130,7 +135,7 @@ public class PlayerMovement : MonoBehaviour
             verticalInput += 1f;
 
         if (playerInput.actions["Descend"].IsPressed())
-            verticalInput -= 1f; // if we descend the gravity and everything is holding us back
+            verticalInput -= 1f;
 
         if (verticalInput != 0f)
         {
@@ -141,7 +146,22 @@ public class PlayerMovement : MonoBehaviour
             velocity.y -= sinkSpeed;
         }
 
-        controller.Move(velocity * Time.deltaTime);
+        maxSwimHeight = 6f;
+
+        Vector3 displacement = velocity * Time.deltaTime;
+
+        if (displacement.y > 0f)
+        {
+            float remainingHeight = maxSwimHeight - transform.position.y;
+
+            displacement.y = Mathf.Clamp(
+                displacement.y,
+                0f,
+                Mathf.Max(0f, remainingHeight)
+            );
+        }
+
+        charController.Move(displacement);
     }
 
     private void HandleLook()
@@ -183,7 +203,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJump(InputValue inputValue)
     {
-        if (inputValue.isPressed && controller.isGrounded && playerState == PlayerState.Walking)
+        if (inputValue.isPressed && charController.isGrounded && playerState == PlayerState.Walking)
         {
             yVelocity = jumpForce;
         }
