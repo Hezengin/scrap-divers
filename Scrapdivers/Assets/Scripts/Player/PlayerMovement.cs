@@ -77,9 +77,7 @@ public class PlayerMovement : MonoBehaviour
         {
             SwitchState(PlayerState.Walking);
         }
-
-        Debug.Log(playerState);
-
+            
         HandleMovement();
     }
 
@@ -107,8 +105,6 @@ public class PlayerMovement : MonoBehaviour
 
             charController.Move(velocity * Time.deltaTime);
         }
-
-        Debug.Log($"grounded: {charController.isGrounded}, yvel: {yVelocity}, transformy: {transform.position.y}");
     }
 
     private bool HandleWaterDetection()
