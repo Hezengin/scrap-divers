@@ -1,5 +1,6 @@
+using TMPro;
 using UnityEngine;
-
+using UnityEngine.UI;
 
 //- The player has a maximum power capacity of 100 units.
 //- The player starts fully charged.
@@ -16,20 +17,28 @@ using UnityEngine;
 //- Power consumption behaves consistently at different frame rates.
 //- Running out of power does not spam the console.
 
-
 public class PlayerPower : MonoBehaviour
 {
     [SerializeField] private int power = 100;
+    [SerializeField] TextMeshProUGUI powerText;
+    [SerializeField] GameObject powerBarImg;
+
     private PlayerMovement playerMovement;
+
+    private float powerBarWidth;
+    private float powerBarHeight;
 
     void Start()
     {
+        power = 100;
+
         playerMovement = gameObject.GetComponent<PlayerMovement>();
         InvokeRepeating(nameof(DecreasePower), 0f, 1.0f);
-    }
+        powerText.text = power.ToString();
+        this.powerBarImg.GetComponent<Image>().color = Color.green;
 
-    void Update()
-    {
+        powerBarWidth = this.powerBarImg.GetComponent<RectTransform>().rect.width;
+        powerBarHeight = this.powerBarImg.GetComponent<RectTransform>().rect.height;
     }
 
     void DecreasePower()
@@ -39,11 +48,37 @@ public class PlayerPower : MonoBehaviour
             if (this.power > 0)
             {
                 this.power -= 1;
+                ChangePowerColor(this.power);
+                ChangePowerBarLength(this.power);
+                this.powerText.text = power.ToString();
+
                 if (this.power == 0)
                 {
                     Debug.Log("Power is gone");
                 }
             }
         }
+    }
+
+    private void ChangePowerColor(int power)
+    {
+        if (power <= 25)
+        {
+            this.powerBarImg.GetComponent<Image>().color = Color.red;
+        }
+        else if (power <= 50)
+        {
+            this.powerBarImg.GetComponent<Image>().color = Color.yellow;
+        }
+        else
+        {
+            this.powerBarImg.GetComponent<Image>().color = Color.green;
+        }
+    }
+
+    private void ChangePowerBarLength(int power)
+    {
+        float x = power * 0.01f;
+        this.powerBarImg.GetComponent<RectTransform>().sizeDelta = new Vector2(powerBarWidth * x, powerBarHeight);
     }
 }
