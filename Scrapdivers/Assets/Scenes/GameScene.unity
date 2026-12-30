@@ -6646,7 +6646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 179a7ecc17e847a4abb138dc2ac6c2f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPower
-  power: 40
+  power: 100
   powerText: {fileID: 1949721046}
   powerBarImg: {fileID: 1176365089}
 --- !u!1001 &1580107888
@@ -9929,6 +9929,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1715843678998015590, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
+      propertyPath: m_IgnoreLayout
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2163214579034162722, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
       propertyPath: m_Name
       value: PowerPart
@@ -9946,8 +9950,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3055952892230616714, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055952892230616714, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055952892230616714, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
       propertyPath: m_SizeDelta.x
       value: 370
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055952892230616714, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3055952892230616714, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7572994175035292659, guid: 91b70060e11381a439d3e3471afc68d2, type: 3}
       propertyPath: m_AnchorMax.y
